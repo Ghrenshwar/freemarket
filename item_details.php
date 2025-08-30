@@ -45,7 +45,7 @@ require_once 'header.php';
             
             <?php if (isset($_SESSION['user_id'])): ?>
                 <?php if ($_SESSION['user_id'] != $item['seller_id']): ?>
-                    <a href="chat.php?itemId=<?php echo htmlspecialchars($item['id']); ?>&sellerId=<?php echo htmlspecialchars($item['seller_id']); ?>" class="btn btn-primary mt-3">Chat with Seller</a>
+                    <a href="chat.php?itemId=<?php echo htmlspecialchars($item['id']); ?>&sellerId=<?php echo htmlspecialchars($item['seller_id']); ?>&buyerId=<?php echo htmlspecialchars($_SESSION['user_id']); ?>" class="btn btn-primary mt-3">Chat with Seller</a>
                 <?php else: ?>
                     <p class="text-muted mt-3">This is your item.</p>
                 <?php endif; ?>

@@ -92,7 +92,7 @@ require_once 'header.php';
         <div class="input-group">
             <input type="hidden" name="chat_id" value="<?php echo htmlspecialchars($chatId); ?>">
             <input type="hidden" name="sender_id" value="<?php echo htmlspecialchars($userId); ?>">
-            <input type="text" name="message" class="form-control" placeholder="Type your message..." required>
+            <input type="text" name="message_text" class="form-control" placeholder="Type your message..." required>
             <button class="btn btn-primary" type="submit">Send</button>
         </div>
     </form>
@@ -113,7 +113,7 @@ require_once 'header.php';
         .then(data => {
             if (data.success) {
                 // Clear the input field
-                form.querySelector('input[name="message"]').value = '';
+                form.querySelector('input[name="message_text"]').value = '';
                 // Reload messages to show the new one
                 fetchMessages();
             } else {
